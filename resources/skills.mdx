@@ -1,0 +1,40 @@
+---
+title: "Skills"
+description: "Agent Skills that teach coding agents how to use Weglot."
+---
+
+Skills are folders of instructions that agents load when a task needs them. They tell an agent which integration to pick and how to keep a site translated.
+
+## Install
+
+```bash
+weglot deploy                       # installs the skills in your repo
+npx skills add weglot/skills        # or install them on their own
+```
+
+They work in Claude Code, Cursor, Codex, Copilot and any agent that supports Agent Skills.
+
+## Available skills
+
+| Skill | Use it to |
+| --- | --- |
+| `weglot-setup` | Choose edge or in-code for a project and run the right commands |
+| `weglot-edge` | Set up the edge on Netlify, Vercel, Cloudflare or DNS, and verify it |
+| `weglot-i18n` | Keep translation keys in sync when the agent adds text |
+| `weglot-translations` | Search, fix and export translations |
+
+## What a skill looks like
+
+```markdown title=".claude/skills/weglot-i18n/SKILL.md"
+---
+name: weglot-i18n
+description: Use when adding or changing user-facing text in a project that uses Weglot in-code.
+---
+1. Never hard-code text: add a key to messages/en.json.
+2. Run `weglot i18n push && weglot i18n fill`.
+3. Run `weglot i18n check` before finishing.
+```
+
+<Note>
+  **Sample content.** Skill names on this page are examples.
+</Note>

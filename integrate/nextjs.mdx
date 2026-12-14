@@ -1,0 +1,73 @@
+---
+title: "Next.js"
+description: "Translate a Next.js site with Weglot — App Router and Pages Router."
+---
+
+Run `weglot deploy` in your Next.js project: the CLI applies the recommended integration below. Use the in-code integration if your project already uses translation keys.
+
+## 1. Edge (recommended)
+
+Weglot serves translated pages in front of your Next.js site. No change to your code; edits from the dashboard go live without a rebuild.
+
+```bash
+weglot deploy
+```
+
+The CLI detects your host and writes the config. See [Edge setup by host](/integrate#edge-setup-by-host) for Netlify, Vercel, Cloudflare and DNS.
+
+## 2. In-code with next-intl
+
+<Steps>
+  <Step title="Install next-intl">
+    ```bash
+    npm install next-intl
+    ```
+
+    ```jsx title="app/[locale]/page.jsx"
+    import { useTranslations } from 'next-intl';
+
+    export default function Home() {
+      const t = useTranslations('Home');
+      return <h1>{t('title')}</h1>;
+    }
+    ```
+  </Step>
+
+  <Step title="Connect Weglot">
+    The CLI reads your source file, translates it and writes the other languages.
+
+    ```bash
+    weglot i18n init --format next-intl   # writes weglot.config.json
+    weglot i18n push                      # send source keys
+    weglot i18n fill                      # translate missing keys
+    weglot i18n pull                      # write translated files
+    weglot i18n check                     # fail if a key is missing
+    weglot seo check                      # hreflang, sitemaps, metadata
+    ```
+  </Step>
+</Steps>
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /es/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** `next` in `package.json`.
+  - **Rule:** `next-intl` already installed → in-code; otherwise → edge.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Commands and configuration on this page are examples.
+</Note>

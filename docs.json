@@ -2,72 +2,103 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Weglot Developers",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1664FF",
+    "light": "#4D8BFF",
+    "dark": "#0B4FD6"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Get started",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "get-started/concepts",
+              "get-started/quickstart",
+              "get-started/frameworks"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrate",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["integrate/index"]
+          },
+          {
+            "group": "Frameworks",
+            "pages": [
+              "integrate/astro",
+              "integrate/nextjs",
+              "integrate/react",
+              "integrate/nuxt",
+              "integrate/sveltekit",
+              "integrate/symfony",
+              "integrate/laravel"
+            ]
+          },
+          {
+            "group": "CMS and site builders",
+            "pages": [
+              "integrate/wordpress",
+              "integrate/shopify",
+              "integrate/webflow"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": [
+              "resources/api-reference/index",
+              "resources/api-reference/authentication",
+              "resources/api-reference/api-1",
+              "resources/cli",
+              "resources/mcp"
+            ]
+          },
+          {
+            "group": "Agents and automation",
+            "pages": [
+              "resources/skills",
+              "resources/agents",
+              "resources/ci"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    ]
   },
   "navbar": {
     "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
+      { "label": "Website", "href": "https://www.weglot.com" },
+      { "label": "GitHub", "href": "https://github.com/weglot" },
+      { "label": "Slack", "href": "https://inviter.co/weglot" }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "href": "https://dashboard.weglot.com"
     }
   },
   "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/weglot",
+      "github": "https://github.com/weglot",
+      "linkedin": "https://www.linkedin.com/company/weglot"
     }
   }
 }

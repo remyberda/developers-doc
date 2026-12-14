@@ -1,0 +1,70 @@
+---
+title: "Symfony"
+description: "Translate a Symfony app with Weglot — PHP apps with Twig templates."
+---
+
+Run `weglot deploy` in your Symfony project: the CLI applies the recommended integration below. Use the in-code integration if your project already uses translation keys.
+
+## 1. Edge (recommended)
+
+Weglot serves translated pages in front of your Symfony site. No change to your code; edits from the dashboard go live without a rebuild.
+
+```bash
+weglot deploy
+```
+
+The CLI detects your host and writes the config. See [Edge setup by host](/integrate#edge-setup-by-host) for Netlify, Vercel, Cloudflare and DNS.
+
+## 2. In-code with Symfony Translation
+
+Symfony users can also use `php bin/console translation:push weglot` once the Weglot translation provider is installed.
+
+<Steps>
+  <Step title="Install Symfony Translation">
+    ```bash
+    composer require symfony/translation
+    ```
+
+    ```twig title="templates/home.html.twig"
+    <h1>{{ 'home.title'|trans }}</h1>
+    ```
+  </Step>
+
+  <Step title="Connect Weglot">
+    The CLI reads your source catalogue, translates it and writes the other languages.
+
+    ```bash
+    weglot i18n init --format xliff   # writes weglot.config.json
+    weglot i18n push                  # send source keys
+    weglot i18n fill                  # translate missing keys
+    weglot i18n pull                  # write translated catalogues
+    weglot i18n check                 # fail if a key is missing
+    weglot seo check                  # hreflang, sitemaps, metadata
+    ```
+  </Step>
+</Steps>
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /es/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** `symfony/framework-bundle` in `composer.json`.
+  - **Rule:** `symfony/translation` already installed → in-code; otherwise → edge.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Commands and configuration on this page are examples.
+</Note>

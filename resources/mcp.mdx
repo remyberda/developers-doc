@@ -1,0 +1,54 @@
+---
+title: "MCP server"
+description: "Manage Weglot from Claude, ChatGPT, Cursor or any MCP client."
+---
+
+The remote MCP server lets an agent create projects, check an integration and edit translations. It uses the same API as the CLI. Server URL: `https://mcp.weglot.com/mcp`.
+
+## Connect
+
+<Tabs>
+  <Tab title="Claude">
+    In Claude, open **Settings › Connectors**, choose **Add custom connector** and paste the server URL. Sign in with your Weglot account when asked.
+  </Tab>
+  <Tab title="ChatGPT">
+    In ChatGPT, add a connector with the server URL from **Settings › Apps and connectors**.
+  </Tab>
+  <Tab title="Cursor / Claude Code">
+    ```bash
+    npx -y add-mcp https://mcp.weglot.com/mcp
+    ```
+  </Tab>
+  <Tab title="JSON config">
+    ```json
+    {
+      "mcpServers": {
+        "weglot": { "url": "https://mcp.weglot.com/mcp" }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Tools
+
+| Tool | What it does | Access |
+| --- | --- | --- |
+| `create_project` | Create a project from a URL and languages | Write |
+| `get_setup_instructions` | DNS records or host config for the edge | Read |
+| `verify_setup` | Check that languages are served | Read |
+| `get_claim_link` | Link for the user to claim a temporary project | Read |
+| `search_translations` | Find translations by text or language | Read |
+| `update_translations` | Edit several translations at once | Write |
+| `manage_glossary` | Read or change glossary rules | Write |
+| `call_api` | Any other API operation | Read / write |
+
+<Note>
+  **Permissions.** Read tools can be approved once. Write tools ask before each change.
+</Note>
+
+## Things to ask
+
+- "Translate example.com into French and Spanish and show me a preview."
+- "Find every French translation that still says 'Panier' and replace it with 'Mon panier'."
+- "Is the German version of my site live? If not, what's missing?"

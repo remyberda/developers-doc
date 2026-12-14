@@ -1,0 +1,49 @@
+---
+title: "Shopify"
+description: "Translate a Shopify store with the Weglot app."
+---
+
+Install the Weglot app from the Shopify App Store, then link it to your project. Checkout, emails and SEO metadata are translated too.
+
+## Install the app
+
+<Steps>
+  <Step title="Create a project">
+    ```bash
+    weglot projects create --name "My store" --source en --targets fr,de
+    ```
+  </Step>
+
+  <Step title="Add the app to your store">
+    Open the Weglot app in the Shopify App Store and click **Install**. Paste your project key when asked.
+  </Step>
+
+  <Step title="Add a language switcher">
+    In **Online Store › Themes › Customize**, add the Weglot switcher block to your header.
+  </Step>
+</Steps>
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** a Shopify theme (`config/settings_schema.json`) or a `.myshopify.com` URL.
+  - **Rule:** always the app; the edge integration is not available on Shopify.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Commands and keys on this page are examples.
+</Note>

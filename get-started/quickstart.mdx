@@ -1,0 +1,73 @@
+---
+title: "Quickstart"
+description: "Translate a site in three commands with the Weglot CLI."
+---
+
+Run these commands from your site's folder. The CLI analyzes the project and picks the best integration.
+
+<Steps>
+  <Step title="Install the CLI and sign in">
+    <Tabs>
+      <Tab title="npm">
+        ```bash
+        npm install -g @weglot/cli
+        weglot login
+        ```
+      </Tab>
+      <Tab title="npx">
+        ```bash
+        npx @weglot/cli login
+        ```
+      </Tab>
+      <Tab title="Homebrew">
+        ```bash
+        brew install weglot
+        weglot login
+        ```
+      </Tab>
+    </Tabs>
+
+    No account yet? Use a temporary project, valid 7 days. You claim it later.
+
+    ```bash
+    weglot login --temporary
+    ```
+  </Step>
+
+  <Step title="Create a project">
+    ```bash
+    weglot projects create --name "My site" --source en --targets fr,es,de
+    ```
+
+    ```text title="Output"
+    ✔ Project "My site" created
+      Project key   wg_pk_9f2c1e7a4b
+      Languages     en → fr, es, de
+    next: weglot deploy
+    ```
+
+    The project key identifies your project. It is saved in `weglot.config.json`.
+  </Step>
+
+  <Step title="Deploy">
+    ```bash
+    weglot deploy
+    ```
+
+    ```text title="Output"
+    ✔ Detected Astro 5, hosted on Netlify
+    ✔ Recommended integration: edge (Netlify rule)
+    ✔ Wrote netlify.toml
+    ✔ /fr/ /es/ /de/ served — hreflang OK
+    next: weglot claim   (temporary project, 7 days left)
+    ```
+
+    The CLI detects your framework and host, then sets up the matching integration. See what it does for your stack in [Integrate](/integrate).
+  </Step>
+</Steps>
+
+<Info>
+  **🤖 For agents — non-interactive run**
+
+  Add `--json --yes` to every command and follow the `next` field of each result. Ask the user for an email before `weglot claim`; never guess it. The run is done when `weglot status --json` returns `"status": "ok"`.
+</Info>

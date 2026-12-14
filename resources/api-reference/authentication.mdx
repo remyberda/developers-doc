@@ -1,0 +1,103 @@
+---
+title: "Authentication"
+description: "Get an OAuth 2.0 access token for a Weglot user, refresh it, and call the API in the region of their workspace."
+---
+
+Your application calls the Weglot API 2.0 with an OAuth 2.0 access token. It acts on behalf of a Weglot user, with that user's rights on their workspaces and projects.
+
+<Info>
+  OAuth credentials (a `client_id`, and a `client_secret` for a server-side application) are given on request. See [Request API access](/resources/api-reference#request-api-access).
+</Info>
+
+## Get an access token
+
+Weglot uses the OAuth 2.0 authorization code grant with PKCE (`S256`). The server metadata is published at `https://auth.weglot.com/.well-known/oauth-authorization-server`.
+
+### 1. Create a PKCE verifier and challenge
+
+PKCE is required when your application has no `client_secret`, and recommended otherwise. For each authorization request, generate a random `code_verifier` and derive its `code_challenge`:
+
+```bash
+CODE_VERIFIER=$(openssl rand -base64 64 | tr -d '\n=+/' | cut -c1-64)
+CODE_CHALLENGE=$(printf '%s' "$CODE_VERIFIER" | openssl dgst -sha256 -binary | openssl base64 | tr '+/' '-_' | tr -d '=')
+```
+
+Keep the `code_verifier`: you send it when you exchange the code.
+
+### 2. Send the user to the authorization page
+
+Redirect the user's browser to:
+
+```text
+https://auth.weglot.com/oauth/authorize
+  ?response_type=code
+  &client_id=YOUR_CLIENT_ID
+  &redirect_uri=https://your-app.example.com/callback
+  &state=RANDOM_STATE
+  &code_challenge=CODE_CHALLENGE
+  &code_challenge_method=S256
+```
+
+The user signs in to Weglot and authorizes your application. Weglot then redirects the browser to your `redirect_uri` with a `code` and the `state` you sent. Check that `state` matches before you go on.
+
+The `redirect_uri` must be one of the redirect URIs registered for your application.
+
+### 3. Exchange the code for tokens
+
+```bash
+curl -X POST https://auth.weglot.com/oauth/token \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "grant_type": "authorization_code",
+    "client_id": "YOUR_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
+    "code": "CODE_FROM_THE_REDIRECT",
+    "redirect_uri": "https://your-app.example.com/callback",
+    "code_verifier": "CODE_VERIFIER"
+  }'
+```
+
+Send `client_secret` only if your application has one. The response holds the tokens:
+
+```json
+{
+  "access_token": "eyJ...",
+  "refresh_token": "def...",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}
+```
+
+The access token is valid for one hour. Send it on every API call:
+
+```text
+Authorization: Bearer ACCESS_TOKEN
+```
+
+## Refresh the access token
+
+Before the access token expires, get a new one with the refresh token:
+
+```bash
+curl -X POST https://auth.weglot.com/oauth/token \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "grant_type": "refresh_token",
+    "client_id": "YOUR_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
+    "refresh_token": "REFRESH_TOKEN"
+  }'
+```
+
+Each refresh returns a new refresh token and invalidates the one you sent: store the new one. A refresh token expires after 30 days, and stops working when the user revokes your application. Then send the user through the authorization page again.
+
+## Call the API in the right region
+
+Weglot serves each workspace from one region, Europe or United States, with its own API host. List the user's workspaces to find it:
+
+```bash
+curl https://account.api.weglot.com/users/me/memberships \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
+```
+
+Each workspace in the response has a `deployment.engineBaseUrl`, such as `https://eu.api.weglot.com`. Call the operations on that workspace and its projects on this host.

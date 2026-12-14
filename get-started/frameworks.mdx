@@ -1,0 +1,30 @@
+---
+title: "Frameworks and CMS"
+description: "Weglot works with any site. These stacks have a dedicated guide."
+---
+
+Each guide gives the recommended integration for that stack, then the alternative. The tag shows the default. Not sure which to pick? Run `weglot deploy` in your project and the CLI applies the same recommendation as these guides.
+
+## Frameworks
+
+<Columns cols={2}>
+  <Card title="Astro · Edge" href="/integrate/astro">Static and server-rendered sites.</Card>
+  <Card title="Next.js · Edge" href="/integrate/nextjs">App Router and Pages Router.</Card>
+  <Card title="React · In-code" href="/integrate/react">Single-page apps built with Vite or Webpack.</Card>
+  <Card title="Nuxt · Edge" href="/integrate/nuxt">Vue sites, SSR or static.</Card>
+  <Card title="SvelteKit · Edge" href="/integrate/sveltekit">Svelte apps, SSR or prerendered.</Card>
+  <Card title="Symfony · Edge" href="/integrate/symfony">PHP apps with Twig templates.</Card>
+  <Card title="Laravel · Edge" href="/integrate/laravel">PHP apps with Blade templates.</Card>
+</Columns>
+
+## CMS and site builders
+
+<Columns cols={2}>
+  <Card title="WordPress · Plugin" href="/integrate/wordpress">Weglot plugin, installable from WP-CLI.</Card>
+  <Card title="Shopify · Plugin" href="/integrate/shopify">Weglot app from the Shopify App Store.</Card>
+  <Card title="Webflow · Edge" href="/integrate/webflow">Weglot app or DNS edge.</Card>
+</Columns>
+
+## Something else?
+
+Any site that serves HTML works with the [edge integration](/get-started/concepts#edge-integration) through DNS. Run `weglot deploy`: the CLI tells you what it found.

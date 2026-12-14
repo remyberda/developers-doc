@@ -1,0 +1,44 @@
+---
+title: "Build with agents"
+description: "Which Weglot tool to use with each AI agent, and how agents read these docs."
+---
+
+Agents can set up Weglot end to end, even without an account: they create a temporary project, show the result, and you claim it.
+
+## By agent
+
+| Agent | Use | Why |
+| --- | --- | --- |
+| Claude Code, Cursor, Codex, Copilot | CLI + skills | They run commands in your repo |
+| Claude, ChatGPT | MCP server | No terminal; they talk to Weglot directly |
+| Lovable, Bolt, v0 | MCP server or edge through DNS | The site is built and hosted for you |
+| Your own agent | API | Full control, same operations |
+
+## Prompt to copy
+
+```text title="Prompt"
+Translate this site into French and Spanish with Weglot.
+Read https://developers.weglot.com/llms.txt first, then run
+npx @weglot/cli deploy --json --yes and follow the "next" field
+until weglot status --json returns "ok". Ask me for my email before claiming.
+```
+
+## Docs for agents
+
+- `/llms.txt`: the index of every page.
+- Every page as Markdown: use the **Copy page** / **View as Markdown** button at the top of each page.
+- Docs MCP server for these docs.
+- `weglot docs search <query>` from the terminal.
+
+## Getting access
+
+<Info>
+  **🤖 Four ways for an agent to get a token**
+
+  - OAuth through the MCP server.
+  - `weglot login` (browser).
+  - `weglot login --request` (the user approves a ticket).
+  - A secret key in `WEGLOT_TOKEN`.
+
+  For account actions, see [Authentication](/resources/api-reference/authentication).
+</Info>

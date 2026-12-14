@@ -1,0 +1,54 @@
+---
+title: "CLI"
+description: "The Weglot command line — set up an integration, sync translations, script anything."
+---
+
+The CLI works with Weglot and with your project files. It is the main tool for developers, CI and coding agents.
+
+## Install
+
+```bash
+npm install -g @weglot/cli     # or: npx @weglot/cli <command>
+brew install weglot            # standalone binary, no Node needed
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `weglot login [--temporary]` | Sign in, or start without an account |
+| `weglot projects create` | Create a project and print its key |
+| `weglot deploy [--target]` | Detect the stack and set up the best integration |
+| `weglot status` | Show what works and what to do next |
+| `weglot claim --email` | Attach a temporary project to an account |
+| `weglot languages add` | Add target languages |
+| `weglot i18n push \| fill \| pull \| check` | Sync translation files (in-code) |
+| `weglot seo check` | Check hreflang, sitemaps and metadata |
+| `weglot api METHOD path` | Call any API endpoint |
+| `weglot docs search` | Search these docs from the terminal |
+
+## Non-interactive mode
+
+The CLI never prompts when there is no terminal, or when `CI` or an agent variable is set. Every command accepts `--json` and returns a `next` field.
+
+```json
+{ "status": "ok", "integration": "edge", "host": "netlify", "next": "weglot claim --email <email>" }
+```
+
+<Check>
+  **Exit codes.** `0` success · `1` error · `2` needs user input · `3` quota reached.
+</Check>
+
+## weglot.config.json
+
+```json title="weglot.config.json"
+{
+  "projectKey": "wg_pk_9f2c1e7a4b",
+  "integration": "in-code",
+  "files": [{ "source": "messages/en.json", "target": "messages/{locale}.json" }]
+}
+```
+
+<Note>
+  **Sample content.** The `weglot` CLI is in development; commands and output on this page are examples.
+</Note>

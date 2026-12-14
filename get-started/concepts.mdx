@@ -1,0 +1,60 @@
+---
+title: "Concepts"
+description: "The objects you work with in Weglot, and the two ways a project reaches your site."
+---
+
+Everything in Weglot hangs off a **project**. A project belongs to a workspace, holds languages and translations, and reaches your site through one integration.
+
+## Object model
+
+```mermaid
+flowchart TD
+  W["Workspace<br/>team · billing · members"] --> P["Project<br/>one website or app"]
+  P --> L["Languages<br/>source and targets"]
+  P --> T["Translations<br/>segments · status · history"]
+  P --> G["Glossary<br/>rules applied to every translation"]
+  P --> I["Integration<br/>edge or in-code"]
+```
+
+## Workspace
+
+A workspace groups projects, members and billing. Members get a role per workspace: owner, admin, translator or viewer.
+
+## Project
+
+A project is one website or app. It has a source language, target languages, and a **project key** that your site or CLI uses to fetch translations.
+
+A project created without an account (`weglot login --temporary`) is a **temporary project**: it works for 7 days with a word limit, until someone claims it.
+
+## Translations
+
+A translation is one segment of source text in one target language. Each has a status:
+
+| Status | Meaning |
+| --- | --- |
+| `machine` | Translated automatically, not reviewed yet |
+| `reviewed` | Checked by a person or an AI review |
+| `manual` | Written by a person; never overwritten by machine translation |
+
+## Edge integration
+
+Weglot sits between your visitors and your site. It fetches your page, translates the HTML and serves it on a language URL. Nothing changes in your code.
+
+- **DNS** — point `fr.example.com` to Weglot. Works for any site, even without code access.
+- **Host rule** — a rewrite or edge function on Netlify, Vercel or Cloudflare serves `/fr/` from Weglot.
+
+## In-code integration
+
+Your site keeps its own i18n library and translation files. Weglot reads the source file, translates it, and writes the other languages back, from your machine or your CI.
+
+<Check>
+  **Which one?** Edge if you want no code change and live edits from the dashboard. In-code if your project already uses translation keys, or the team wants translations in the repo.
+</Check>
+
+## Keys and tokens
+
+| Credential | Used by | Where it lives |
+| --- | --- | --- |
+| `wg_pk_…` | Your site at runtime, read only | Environment variable, can be public |
+| `wg_sk_…` | API, CLI, MCP for account actions | Secret store or system keychain |
+| `wg_ci_…` | CI, limited to one project | CI secrets |

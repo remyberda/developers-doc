@@ -1,0 +1,71 @@
+---
+title: "WordPress"
+description: "Install the Weglot plugin and connect it to your project, from WP-CLI or the WordPress admin."
+---
+
+The Weglot plugin translates your WordPress site, including themes, page builders and WooCommerce. Install it with WP-CLI, then paste your project key.
+
+## Install the plugin
+
+<Steps>
+  <Step title="Create a project">
+    ```bash
+    weglot projects create --name "My blog" --source en --targets fr,es
+    # → Project key  wg_pk_9f2c1e7a4b
+    ```
+  </Step>
+
+  <Step title="Install and activate">
+    <Tabs>
+      <Tab title="WP-CLI">
+        ```bash
+        wp plugin install weglot --activate
+        wp option patch update weglot_settings api_key 'wg_pk_9f2c1e7a4b'
+        ```
+      </Tab>
+      <Tab title="WordPress admin">
+        1. Go to **Plugins › Add New** and search for "Weglot".
+        2. Click **Install**, then **Activate**.
+        3. Open **Weglot** in the menu and paste your project key.
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Configure languages
+
+Languages come from your project. To change them from the command line:
+
+```bash
+weglot languages add de
+wp option patch update weglot_settings destination_language '["fr","es","de"]'
+```
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /es/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+## No admin access?
+
+Use the [edge integration through DNS](/integrate#edge-setup-by-host). It works on any WordPress host without installing anything.
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** `wp-config.php` or `wp-content/` in the project, or a WP-CLI alias.
+  - **Rule:** WP-CLI available → plugin commands above; no shell access to the server → edge through DNS.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Option names and keys on this page are examples.
+</Note>

@@ -1,0 +1,101 @@
+---
+title: "Astro"
+description: "Translate an Astro site with the Weglot edge, or with Paraglide and Weglot in your code."
+---
+
+Run `weglot deploy` in your Astro project and the CLI sets up the edge integration for your host. Choose the in-code integration only if your site already uses translation keys, or you want translations in the repo.
+
+## Two integrations
+
+<Columns cols={2}>
+  <Card title="Edge · recommended" icon="bolt">
+    Weglot serves translated pages in front of your site. No change to your components; edits from the dashboard go live without a rebuild.
+  </Card>
+  <Card title="In-code" icon="code">
+    Paraglide JS and Astro's i18n routing render each language at build time. Weglot fills and checks the message files.
+  </Card>
+</Columns>
+
+## 1. Edge (recommended)
+
+Visitors on `/fr/` get your page, translated by Weglot, with `hreflang` tags and a translated sitemap. Your Astro build stays exactly the same.
+
+```bash
+npx @weglot/cli deploy
+```
+
+The CLI detects your host from `netlify.toml`, `vercel.json` or `wrangler.toml`. To set it up yourself, see [Edge setup by host](/integrate#edge-setup-by-host).
+
+## 2. In-code with Paraglide
+
+Astro handles language routing natively; [Paraglide JS](https://github.com/opral/paraglide-js) compiles your messages into typed functions. Weglot keeps the message files translated.
+
+<Steps>
+  <Step title="Enable Astro i18n routing">
+    ```js title="astro.config.mjs"
+    import { defineConfig } from 'astro/config';
+    import { paraglideVitePlugin } from '@inlang/paraglide-js';
+
+    export default defineConfig({
+      i18n: {
+        defaultLocale: 'en',
+        locales: ['en', 'fr', 'es', 'de'],
+      },
+      vite: {
+        plugins: [paraglideVitePlugin({ project: './project.inlang', outdir: './src/paraglide' })],
+      },
+    });
+    ```
+  </Step>
+
+  <Step title="Install Paraglide">
+    ```bash
+    npx @inlang/paraglide-js@latest init
+    ```
+
+    ```astro title="src/pages/index.astro"
+    ---
+    import { m } from '../paraglide/messages.js';
+    ---
+    <h1>{m.home_title()}</h1>
+    ```
+  </Step>
+
+  <Step title="Connect Weglot">
+    Once the library is in place, connect it to Weglot. The CLI reads your source file, translates it and writes the other languages.
+
+    ```bash
+    weglot i18n init --format inlang   # writes weglot.config.json
+    weglot i18n push                   # send source keys
+    weglot i18n fill                   # translate missing keys
+    weglot i18n pull                   # write translated files
+    weglot i18n check                  # fail if a key is missing
+    weglot seo check                   # hreflang, sitemaps, metadata
+    ```
+  </Step>
+</Steps>
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /es/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** `astro.config.*`, or `astro` in `package.json`.
+  - **Rule:** an `i18n` block in `astro.config.*` or `@inlang/paraglide-js` installed → in-code; otherwise → edge.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Configuration values and keys on this page are examples.
+</Note>

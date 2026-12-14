@@ -1,0 +1,73 @@
+---
+title: "React"
+description: "Translate a React single-page app with the Weglot React compiler."
+---
+
+Run `weglot deploy` in your React project: the CLI applies the recommended integration below. The edge works too if you prefer no build step.
+
+## 1. In-code with the Weglot React compiler (recommended)
+
+The compiler finds the text in your JSX at build time. No keys to write.
+
+<Steps>
+  <Step title="Install the compiler">
+    ```bash
+    npm install @weglot/translate-react
+    ```
+
+    ```js title="vite.config.js"
+    // vite.config.js
+    import weglot from '@weglot/translate-react/vite';
+
+    export default { plugins: [weglot({ projectKey: process.env.WEGLOT_PROJECT_KEY })] };
+    ```
+  </Step>
+
+  <Step title="Connect Weglot">
+    The CLI reads the text the compiler found, translates it and caches the other languages.
+
+    ```bash
+    weglot i18n init --format weglot-compiler   # writes weglot.config.json
+    weglot i18n push                            # send source text
+    weglot i18n fill                            # translate missing segments
+    weglot i18n pull                            # write the translation cache
+    weglot i18n check                           # fail if a segment is missing
+    weglot seo check                            # hreflang, sitemaps, metadata
+    ```
+  </Step>
+</Steps>
+
+## 2. Edge
+
+Weglot serves translated pages in front of your React app. Best when the app is prerendered or behind a host that can rewrite paths.
+
+```bash
+weglot deploy
+```
+
+See [Edge setup by host](/integrate#edge-setup-by-host) for Netlify, Vercel, Cloudflare and DNS.
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /es/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** `react` and `vite` or `webpack` in `package.json`, no server framework.
+  - **Rule:** default → in-code; static hosting without a build step → edge.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Commands and configuration on this page are examples.
+</Note>

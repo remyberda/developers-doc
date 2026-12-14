@@ -1,0 +1,46 @@
+---
+title: "Webflow"
+description: "Translate a Webflow site with the Weglot edge."
+---
+
+Use the edge integration through DNS. Webflow keeps hosting your site; Weglot serves each language on its own subdomain or subdirectory.
+
+## Edge through DNS (recommended)
+
+```bash
+weglot deploy --target dns --url https://example.com
+```
+
+```text title="DNS records"
+fr.example.com   CNAME   wg_pk_9f2c1e7a4b.edge.weglot.com
+de.example.com   CNAME   wg_pk_9f2c1e7a4b.edge.weglot.com
+```
+
+## Webflow app
+
+The Weglot app in the Webflow Marketplace adds the language switcher and lets editors review translations from the Designer.
+
+## Verify
+
+```bash
+weglot status
+```
+
+```text title="Output"
+✔ /fr/ /de/ served
+✔ hreflang and translated sitemap found
+✔ 1,284 segments translated (98%)
+```
+
+<Info>
+  **🤖 For agents**
+
+  - **Detect:** a `.webflow.io` URL or Webflow meta tags in the HTML.
+  - **Rule:** always edge through DNS; no code to change.
+  - **Run:** `weglot deploy --json --yes`, then follow `next`.
+  - **Done when** `weglot status --json` returns `"status": "ok"`.
+</Info>
+
+<Note>
+  **Sample content.** Keys and records on this page are examples.
+</Note>

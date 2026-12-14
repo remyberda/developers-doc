@@ -1,0 +1,57 @@
+---
+title: "CI and GitHub"
+description: "Keep translations in sync on every pull request with the GitHub Action and the GitHub App."
+---
+
+For in-code integrations: push new keys on every pull request, fail the build when a translation is missing, and get a pull request when someone edits a translation in the dashboard.
+
+## GitHub Action
+
+```yaml title=".github/workflows/weglot.yml"
+name: Weglot
+on: [pull_request]
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: weglot/action@v1
+        with:
+          token: ${{ secrets.WEGLOT_CI_TOKEN }}
+          commands: |
+            i18n push
+            i18n fill
+            i18n check
+            seo check
+```
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `token` | — | A CI token, limited to one project |
+| `commands` | `i18n check` | CLI commands to run, one per line |
+| `fail-on-missing` | `true` | Fail the job when a key has no translation |
+
+## GitHub App
+
+<Steps>
+  <Step title="Install the app">
+    From the dashboard, open **Project › Integrations › GitHub** and choose the repository.
+  </Step>
+  <Step title="Edit in the dashboard">
+    Translators edit translations as usual.
+  </Step>
+  <Step title="Merge the pull request">
+    Weglot opens a pull request with the updated translation files, at most once a day.
+  </Step>
+</Steps>
+
+## Other CI
+
+```bash
+npx @weglot/cli i18n push --token "$WEGLOT_CI_TOKEN"
+npx @weglot/cli i18n check --token "$WEGLOT_CI_TOKEN"
+```
+
+<Note>
+  **Sample content.** The GitHub Action and CI token flow are examples while the CLI is in development.
+</Note>

@@ -1,0 +1,113 @@
+---
+title: "All integrations"
+description: "Pick your framework or CMS. Each guide starts with the recommended integration."
+---
+
+Not sure? Run `weglot deploy` in your project: the CLI detects your stack and applies the same recommendation as these guides.
+
+## Frameworks
+
+<Columns cols={2}>
+  <Card title="Astro · Edge" href="/integrate/astro">Static and server-rendered sites.</Card>
+  <Card title="Next.js · Edge" href="/integrate/nextjs">App Router and Pages Router.</Card>
+  <Card title="React · In-code" href="/integrate/react">Single-page apps built with Vite or Webpack.</Card>
+  <Card title="Nuxt · Edge" href="/integrate/nuxt">Vue sites, SSR or static.</Card>
+  <Card title="SvelteKit · Edge" href="/integrate/sveltekit">Svelte apps, SSR or prerendered.</Card>
+  <Card title="Symfony · Edge" href="/integrate/symfony">PHP apps with Twig templates.</Card>
+  <Card title="Laravel · Edge" href="/integrate/laravel">PHP apps with Blade templates.</Card>
+</Columns>
+
+## CMS and site builders
+
+<Columns cols={2}>
+  <Card title="WordPress · Plugin" href="/integrate/wordpress">Weglot plugin, installable from WP-CLI.</Card>
+  <Card title="Shopify · Plugin" href="/integrate/shopify">Weglot app from the Shopify App Store.</Card>
+  <Card title="Webflow · Edge" href="/integrate/webflow">Weglot app or DNS edge.</Card>
+</Columns>
+
+## How we recommend
+
+| Your situation | Integration |
+| --- | --- |
+| The site already uses an i18n library | In-code: Weglot connects to it |
+| WordPress or Shopify | Plugin or app |
+| React single-page app | In-code: Weglot React compiler |
+| Anything else that serves HTML | Edge |
+| No access to the code | Edge through DNS |
+
+## Edge setup by host
+
+The edge integration is a translation layer between your visitors and your site. Visitors on `/fr/` get your page, translated by Weglot, with `hreflang` tags and a translated sitemap. Your build stays the same. Run `weglot deploy` and the CLI detects your host, or set it up by hand below.
+
+<Tabs>
+  <Tab title="Netlify">
+    The CLI adds a rewrite to `netlify.toml`. Your build does not change.
+
+    ```bash
+    weglot deploy --target netlify
+    ```
+
+    ```toml title="netlify.toml"
+    # One block per language (fr shown)
+    [[redirects]]
+      from = "/fr/*"
+      to = "https://wg_pk_9f2c1e7a4b.edge.weglot.com/fr/:splat"
+      status = 200
+      force = true
+    ```
+  </Tab>
+
+  <Tab title="Vercel">
+    The CLI adds a rewrite to `vercel.json` (or to `next.config.js` rewrites on Next.js).
+
+    ```bash
+    weglot deploy --target vercel
+    ```
+
+    ```json title="vercel.json"
+    {
+      "rewrites": [
+        {
+          "source": "/:lang(fr|es|de)/:path*",
+          "destination": "https://wg_pk_9f2c1e7a4b.edge.weglot.com/:lang/:path*"
+        }
+      ]
+    }
+    ```
+  </Tab>
+
+  <Tab title="Cloudflare">
+    The CLI deploys a Worker on your zone that serves language paths from Weglot.
+
+    ```bash
+    weglot deploy --target cloudflare
+    ```
+
+    ```js title="worker.js"
+    import { weglotEdge } from '@weglot/edge/cloudflare';
+
+    export default weglotEdge({
+      projectKey: 'wg_pk_9f2c1e7a4b',
+      languages: ['fr', 'es', 'de'],
+    });
+    ```
+  </Tab>
+
+  <Tab title="DNS (no code access)">
+    Create one record per language at your registrar. Nothing to deploy.
+
+    ```bash
+    weglot deploy --target dns --url https://example.com
+    ```
+
+    ```text title="DNS records"
+    fr.example.com   CNAME   wg_pk_9f2c1e7a4b.edge.weglot.com
+    es.example.com   CNAME   wg_pk_9f2c1e7a4b.edge.weglot.com
+    de.example.com   CNAME   wg_pk_9f2c1e7a4b.edge.weglot.com
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  **Sample content.** Keys and configuration on this page are examples while the CLI is in development.
+</Note>
