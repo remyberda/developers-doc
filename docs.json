@@ -63,35 +63,54 @@
       {
         "tab": "Resources",
         "icon": "code",
-        "openapi": "api-reference/openapi.json",
-        "groups": [
+        "menu": [
           {
-            "group": "Tools",
-            "pages": [
-              "resources/cli",
-              "resources/mcp"
+            "item": "API reference",
+            "icon": "code",
+            "openapi": "api-reference/openapi.json",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "api-reference/index",
+                  "api-reference/authentication",
+                  "api-reference/api-1"
+                ]
+              }
             ]
           },
           {
-            "group": "Agents and automation",
-            "pages": [
-              "resources/skills",
-              "resources/agents",
-              "resources/ci"
-            ]
+            "item": "CLI",
+            "icon": "terminal",
+            "pages": ["resources/cli"]
           },
           {
-            "group": "API reference",
-            "pages": [
-              "api-reference/introduction",
-              "api-reference/authentication",
-              "api-reference/api-1"
-            ]
+            "item": "MCP server",
+            "icon": "plug",
+            "pages": ["resources/mcp"]
+          },
+          {
+            "item": "Skills",
+            "icon": "sparkles",
+            "pages": ["resources/skills"]
+          },
+          {
+            "item": "Build with agents",
+            "icon": "robot",
+            "pages": ["resources/agents"]
+          },
+          {
+            "item": "CI and GitHub",
+            "icon": "github",
+            "pages": ["resources/ci"]
           }
         ]
       }
     ]
   },
+  "redirects": [
+    { "source": "/api-reference/introduction", "destination": "/api-reference" }
+  ],
   "api": {
     "playground": { "display": "interactive" },
     "examples": { "languages": ["curl", "python", "javascript"] }

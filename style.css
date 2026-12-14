@@ -40,21 +40,37 @@ a[href^="/integrate/"] img[src*="/images/tech/"] {
 }
 
 /* ------------------------------------------------------------------ *
- * Sidebar: clearer section headers (the "eyebrow" group labels).
- * Reads like a standard API reference — uppercase, spaced, with air
- * above each section so the groups are easy to tell apart.
+ * Sidebar: clearer section headers and a cleaner API endpoint list.
  * ------------------------------------------------------------------ */
-[data-layout-item="eyebrow"] {
+
+/* Section headers (group labels) — uppercase, spaced, with air above,
+   so the sections are easy to tell apart, like a standard API reference. */
+[data-layout-item="eyebrow"],
+[data-layout-item="sidebar-group-trigger"] {
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   font-weight: 700;
   font-size: 11px;
-  opacity: 0.9;
-  margin-top: 1.4rem;
-  margin-bottom: 0.35rem;
+}
+[data-layout-item="sidebar-group-trigger"] {
+  margin-top: 0.6rem;
 }
 
-/* Keep long endpoint labels on one tidy line where they fit. */
+/* Endpoint / page names: give them room to lead. */
 [data-layout-item="sidebar-label"] {
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* HTTP method badges (GET / POST / PATCH …) in the sidebar: make them
+   small and quiet so the endpoint name is what you read first. */
+[data-layout-item="sidebar-item"] [data-component-item="badge"] {
+  padding: 1px 4px;
+  min-width: 0;
+  flex: none;
+}
+[data-layout-item="sidebar-item"] [data-component-item="badge-label"] {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
