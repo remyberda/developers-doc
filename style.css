@@ -1,0 +1,40 @@
+/* ------------------------------------------------------------------ *
+ * Weglot developer docs — custom styling
+ * Loaded automatically by Mintlify (any .css at the project root).
+ * ------------------------------------------------------------------ */
+
+/* Brand logos: black marks (Next.js, Symfony) are invisible on a dark
+   background, so lighten them in dark mode. */
+.dark img[src$="nextjs.svg"],
+.dark img[src$="symfony.svg"],
+html.dark img[src$="nextjs.svg"],
+html.dark img[src$="symfony.svg"] {
+  filter: invert(1) brightness(1.9);
+}
+
+/* Integration mode pill (Edge / In-code / Plugin), used inside tech cards. */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(200, 16, 90, 0.1);
+  color: #c8105a;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.dark .badge,
+html.dark .badge {
+  background: rgba(255, 111, 163, 0.16);
+  color: #ff6fa3;
+}
+
+/* Give brand logos a touch more presence in card icon slots. */
+.card img[src*="/images/tech/"],
+a[href^="/integrate/"] img[src*="/images/tech/"] {
+  width: 26px;
+  height: 26px;
+}
