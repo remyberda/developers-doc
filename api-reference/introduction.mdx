@@ -1,0 +1,52 @@
+---
+title: "Introduction"
+description: "The Weglot API 2.0 — a REST API to manage workspaces, projects, languages and translations on behalf of a Weglot user."
+---
+
+The Weglot API 2.0 is a REST API. It manages workspaces, projects, languages and translations, and powers the CLI, the MCP server and our integrations. Every endpoint in this reference is generated from our live OpenAPI specification, so it always matches production.
+
+<Note>
+  The API 2.0 is not open for self-serve access yet: OAuth credentials are given on request. See [Request API access](#request-api-access).
+</Note>
+
+## Base URL
+
+Weglot serves each workspace from one region, with its own host. Call a workspace and its projects on that host.
+
+| Region | Base URL |
+| --- | --- |
+| Europe | `https://eu.api.weglot.com` |
+| United States | `https://us.api.weglot.com` |
+
+List the user's workspaces to find their region — see [Authentication](/api-reference/authentication#call-the-api-in-the-right-region).
+
+## Authentication
+
+Requests are authenticated with an OAuth 2.0 access token, sent as a bearer token:
+
+```http
+Authorization: Bearer ACCESS_TOKEN
+```
+
+The token acts on behalf of a Weglot user, with that user's rights. The full flow — authorization code with PKCE, refreshing, and finding the region — is on the [Authentication](/api-reference/authentication) page.
+
+## Using the playground
+
+Each endpoint page has an interactive playground: fill in the parameters and body, send a real request, and copy a ready-made snippet in cURL, Python or JavaScript. Pick your region's base URL and paste an access token to try a call.
+
+## Request API access
+
+We give access on a case-by-case basis while the API 2.0 is not open for self-serve access. To request credentials, email us and tell us what you want to build — the template lists what we need to set up your access.
+
+<Columns cols={2}>
+  <Card title="Request API access" icon="envelope" href="mailto:developers@inbound.weglot.com?subject=API%20access%20request">
+    Email the Weglot developers team with your use case.
+  </Card>
+  <Card title="Join the Slack community" icon="slack" href="https://inviter.co/weglot">
+    Discuss your integration with the Weglot team.
+  </Card>
+</Columns>
+
+## Looking for API 1.0?
+
+The previous version is still available. See the [API 1.0 reference](/api-reference/api-1).

@@ -1,0 +1,63 @@
+name: Sync OpenAPI spec
+
+# Keeps api-reference/openapi.json in step with the live Weglot API spec.
+# When the spec changes, this commits it, which triggers a Mintlify redeploy —
+# so the API reference updates on its own, the way the GitBook OpenAPI block did.
+#
+# SPEC_URL is the current public source of the spec. Point it at a Weglot-owned
+# URL (or have the API's CI push the spec here directly) to drop the GitBook
+# dependency entirely.
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # every day at 06:00 UTC
+  workflow_dispatch: {} # allow a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-openapi
+  cancel-in-progress: true
+
+env:
+  SPEC_URL: "https://openapi.gitbook.com/o/-LBR06TYRkYfeW7ljiqq/spec/weglot-api-public.json"
+  SPEC_PATH: "api-reference/openapi.json"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the latest spec
+        run: |
+          set -euo pipefail
+          curl -fsSL "$SPEC_URL" -o /tmp/openapi.raw.json
+          # Fail loudly if the download is not a valid, non-trivial OpenAPI document.
+          python3 - <<'PY'
+          import json, sys
+          with open("/tmp/openapi.raw.json") as f:
+              spec = json.load(f)
+          assert spec.get("openapi", "").startswith("3."), "not an OpenAPI 3.x document"
+          assert spec.get("paths"), "spec has no paths"
+          # Normalise formatting (preserve order) so diffs stay readable.
+          with open("/tmp/openapi.json", "w") as f:
+              json.dump(spec, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          print(f"OK — {len(spec['paths'])} paths, version {spec.get('info', {}).get('version')}")
+          PY
+          mv /tmp/openapi.json "$SPEC_PATH"
+
+      - name: Commit if the spec changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- "$SPEC_PATH"; then
+            echo "No change in the spec."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$SPEC_PATH"
+          git commit -m "chore(api): sync OpenAPI spec from source"
+          git push

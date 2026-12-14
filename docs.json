@@ -59,14 +59,25 @@
         ]
       },
       {
+        "tab": "API reference",
+        "openapi": "api-reference/openapi.json",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/api-1"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Resources",
         "groups": [
           {
-            "group": "Reference",
+            "group": "Tools",
             "pages": [
-              "resources/api-reference/index",
-              "resources/api-reference/authentication",
-              "resources/api-reference/api-1",
               "resources/cli",
               "resources/mcp"
             ]
@@ -82,6 +93,10 @@
         ]
       }
     ]
+  },
+  "api": {
+    "playground": { "display": "interactive" },
+    "examples": { "languages": ["curl", "python", "javascript"] }
   },
   "navbar": {
     "links": [
