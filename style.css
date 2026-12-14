@@ -21,15 +21,15 @@ html.dark img[src$="symfony.svg"] {
   letter-spacing: 0.01em;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(200, 16, 90, 0.1);
-  color: #c8105a;
+  background: rgba(71, 58, 224, 0.1);
+  color: #473ae0;
   vertical-align: middle;
   white-space: nowrap;
 }
 .dark .badge,
 html.dark .badge {
-  background: rgba(255, 111, 163, 0.16);
-  color: #ff6fa3;
+  background: rgba(143, 133, 242, 0.18);
+  color: #8f85f2;
 }
 
 /* Give brand logos a touch more presence in card icon slots. */

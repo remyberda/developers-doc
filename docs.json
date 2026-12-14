@@ -4,9 +4,9 @@
   "version": 2,
   "name": "Weglot Developers",
   "colors": {
-    "primary": "#C8105A",
-    "light": "#FF6FA3",
-    "dark": "#9E0C47"
+    "primary": "#473AE0",
+    "light": "#8F85F2",
+    "dark": "#3326C7"
   },
   "fonts": {
     "heading": { "family": "Space Grotesk" },
