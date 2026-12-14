@@ -9,8 +9,7 @@
     "dark": "#3326C7"
   },
   "fonts": {
-    "heading": { "family": "Space Grotesk" },
-    "body": { "family": "Inter" }
+    "family": "Inter"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -70,11 +69,10 @@
             "openapi": "api-reference/openapi.json",
             "groups": [
               {
-                "group": "Get started",
+                "group": "Overview",
                 "pages": [
                   "api-reference/index",
-                  "api-reference/authentication",
-                  "api-reference/api-1"
+                  "api-reference/authentication"
                 ]
               }
             ]
