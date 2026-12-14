@@ -81,11 +81,16 @@ a[href^="/integrate/"] img[src*="/images/tech/"] {
   letter-spacing: 0.03em;
 }
 
-/* Resources dropdown in the top nav: give the menu items room on the sides. */
+/* Resources dropdown in the top nav: standard, roomy spacing — air on the
+   sides and, above all, top and bottom of the list. */
+[role="menu"] {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
 [role="menu"] [role="menuitem"],
 [role="menu"] a,
 [data-component-item="dropdown-item"],
 [data-component-item="menu-item"] {
-  padding-left: 16px !important;
-  padding-right: 16px !important;
+  padding: 0.5rem 1rem !important;
+  gap: 0.7rem;
 }
