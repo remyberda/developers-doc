@@ -49,6 +49,9 @@ jobs:
           PY
           mv /tmp/openapi.json "$SPEC_PATH"
 
+      - name: Normalise for Mintlify (tags, short sidebar titles)
+        run: python3 scripts/normalize-openapi.py "$SPEC_PATH"
+
       - name: Commit if the spec changed
         run: |
           set -euo pipefail

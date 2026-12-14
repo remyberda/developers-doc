@@ -38,3 +38,23 @@ a[href^="/integrate/"] img[src*="/images/tech/"] {
   width: 26px;
   height: 26px;
 }
+
+/* ------------------------------------------------------------------ *
+ * Sidebar: clearer section headers (the "eyebrow" group labels).
+ * Reads like a standard API reference — uppercase, spaced, with air
+ * above each section so the groups are easy to tell apart.
+ * ------------------------------------------------------------------ */
+[data-layout-item="eyebrow"] {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 1.4rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Keep long endpoint labels on one tidy line where they fit. */
+[data-layout-item="sidebar-label"] {
+  line-height: 1.35;
+}

@@ -21,7 +21,7 @@
       "get": {
         "operationId": "api_publicdeployments_get_collection",
         "tags": [
-          "Deployment"
+          "Deployments"
         ],
         "responses": {
           "200": {
@@ -63,10 +63,15 @@
             }
           }
         },
-        "summary": "Retrieve the collection of deployments.",
+        "summary": "Retrieve the collection of deployments",
         "description": "Retrieve the collection of deployments, with the base URL of the API serving their projects.",
         "parameters": [],
-        "security": []
+        "security": [],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List deployments"
+          }
+        }
       },
       "servers": [
         {
@@ -248,7 +253,7 @@
             "links": {}
           }
         },
-        "summary": "OAuth 2.0 Authorization Endpoint.",
+        "summary": "OAuth 2.0 Authorization Endpoint",
         "description": "**Access:**\n- **user**\n\nIssues an authorization code for the authenticated user, to exchange on `POST /oauth/token` with the `authorization_code` grant. When the user has not consented to the application yet, answers `consent_required: true` with the details to show on the consent screen instead. Clients registered dynamically and public clients must send a PKCE `code_challenge`.",
         "parameters": [
           {
@@ -353,7 +358,12 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Authorize"
+          }
+        }
       },
       "servers": [
         {
@@ -529,7 +539,7 @@
             "links": {}
           }
         },
-        "summary": "OAuth 2.0 Token Endpoint.",
+        "summary": "OAuth 2.0 Token Endpoint",
         "description": "Issues an access token with the `authorization_code` grant, which requires PKCE for public clients, the `client_credentials` grant, or the `refresh_token` grant.",
         "parameters": [],
         "requestBody": {
@@ -587,7 +597,12 @@
           },
           "required": true
         },
-        "security": []
+        "security": [],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get token"
+          }
+        }
       },
       "servers": [
         {
@@ -663,14 +678,19 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the Workspaces of the authenticated user.",
+        "summary": "Retrieve the Workspaces of the authenticated user",
         "description": "**Access:**\n- **user**\n\nReturns every Workspace the user is a member of, keyed by uuid, with the user role and the region whose API serves the Workspace.",
         "parameters": [],
         "security": [
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List memberships"
+          }
+        }
       },
       "servers": [
         {
@@ -683,7 +703,7 @@
       "get": {
         "operationId": "api_publiclanguages_get_collection",
         "tags": [
-          "Language"
+          "Languages"
         ],
         "responses": {
           "200": {
@@ -725,17 +745,22 @@
             }
           }
         },
-        "summary": "Retrieve the collection of languages.",
+        "summary": "Retrieve the collection of languages",
         "description": "Retrieve every language Weglot translates from and into.",
         "parameters": [],
-        "security": []
+        "security": [],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List languages"
+          }
+        }
       }
     },
     "/language-models/{uuid}": {
       "patch": {
         "operationId": "api_language-models_uuid_patch",
         "tags": [
-          "LanguageModel"
+          "Language models"
         ],
         "responses": {
           "200": {
@@ -839,7 +864,7 @@
             "links": {}
           }
         },
-        "summary": "Update a language model.",
+        "summary": "Update a language model",
         "description": "**Access:**\n- **user**\n\nChanges the description of the website. Tones are selected one by one on the language model tones.",
         "parameters": [
           {
@@ -870,14 +895,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Update language model"
+          }
+        }
       }
     },
     "/projects/{projectUuid}/language-models": {
       "get": {
         "operationId": "api_projects_projectUuidlanguage-models_get",
         "tags": [
-          "LanguageModel"
+          "Language models"
         ],
         "responses": {
           "200": {
@@ -938,7 +968,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the language model of a Project.",
+        "summary": "Retrieve the language model of a Project",
         "description": "**Access:**\n- **user**\n\nReturns how the AI translates the Project: the description of the website and every tone with whether it is selected.",
         "parameters": [
           {
@@ -958,14 +988,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get language model"
+          }
+        }
       }
     },
     "/language-model-tones/{uuid}": {
       "patch": {
         "operationId": "api_language-model-tones_uuid_patch",
         "tags": [
-          "LanguageModelTone"
+          "Language model tones"
         ],
         "responses": {
           "200": {
@@ -1069,7 +1104,7 @@
             "links": {}
           }
         },
-        "summary": "Select or unselect a tone of a language model.",
+        "summary": "Select or unselect a tone of a language model",
         "description": "**Access:**\n- **user**\n\nSets whether the AI translations use this tone. A language model has at most 5 selected tones: unselect one before selecting a sixth.",
         "parameters": [
           {
@@ -1100,14 +1135,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Update tone"
+          }
+        }
       }
     },
     "/projects/{projectUuid}/language-pairs": {
       "get": {
         "operationId": "api_projects_projectUuidlanguage-pairs_get_collection",
         "tags": [
-          "LanguagePair"
+          "Language pairs"
         ],
         "responses": {
           "200": {
@@ -1170,7 +1210,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the language pairs of a Project.",
+        "summary": "Retrieve the language pairs of a Project",
         "description": "**Access:**\n- **user**\n- **project key**\n\nReturns every language the Project is translated into, with its source language and whether it is published. The uuid of a language pair filters the translations of the Project by language.",
         "parameters": [
           {
@@ -1193,14 +1233,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List language pairs"
+          }
+        }
       }
     },
     "/projects/{projectUuid}/pages": {
       "get": {
         "operationId": "api_projects_projectUuidpages_get_collection",
         "tags": [
-          "Page"
+          "Pages"
         ],
         "responses": {
           "200": {
@@ -1263,7 +1308,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the pages of a Project.",
+        "summary": "Retrieve the pages of a Project",
         "description": "**Access:**\n- **user**\n\nReturns the pages of the website Weglot has seen, 100 per page, with their path. `path` keeps the pages whose path contains the value: add `type=IS_EXACTLY` to find the uuid of one page from its path.",
         "parameters": [
           {
@@ -1404,14 +1449,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List pages"
+          }
+        }
       }
     },
     "/workspaces/{workspaceUuid}/projects": {
       "get": {
         "operationId": "api_workspaces_workspaceUuidprojects_get_collection",
         "tags": [
-          "Project"
+          "Projects"
         ],
         "responses": {
           "200": {
@@ -1474,7 +1524,7 @@
             "links": {}
           }
         },
-        "summary": "List the Projects of a Workspace.",
+        "summary": "List the Projects of a Workspace",
         "description": "**Access:**\n- **user**\n\nReturns the Projects of the Workspace, 30 per page: request the next ones with `_page`, or every Project at once with `pagination=false`.",
         "parameters": [
           {
@@ -1520,14 +1570,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List projects"
+          }
+        }
       }
     },
     "/projects/settings": {
       "get": {
         "operationId": "api_projectssettings_get",
         "tags": [
-          "ProjectSetting"
+          "Project settings"
         ],
         "responses": {
           "200": {
@@ -1813,19 +1868,24 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the settings of the project.",
+        "summary": "Retrieve the settings of the project",
         "description": "**Access:**\n- **project key** with the `project-setting:read` scope\n\nReturns everything an integration needs to translate the website of the project resolved from the API key: languages, exclusions, language switchers and cache versions.",
         "parameters": [],
         "security": [
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get settings"
+          }
+        }
       },
       "patch": {
         "operationId": "api_projectssettings_patch",
         "tags": [
-          "ProjectSetting"
+          "Project settings"
         ],
         "responses": {
           "204": {
@@ -1951,7 +2011,7 @@
             "links": {}
           }
         },
-        "summary": "Update the settings of the project.",
+        "summary": "Update the settings of the project",
         "description": "**Access:**\n- **project key** with the `project-setting:update` scope (secret key only)\n\nUpdates the settings of the project resolved from the API key. Send only the fields to change, with `Content-Type: application/merge-patch+json`. `autoSwitchFallback` is a language IRI, such as `/languages/en`. `customSettings`, `switchers` and `customHtmlTags` are sent as JSON-encoded strings, such as `\"[\\\"my-product-card\\\"]\"`.",
         "parameters": [],
         "requestBody": {
@@ -1969,14 +2029,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Update settings"
+          }
+        }
       }
     },
     "/slug-translations/per-language": {
       "get": {
         "operationId": "get_slug_translations_per_language",
         "tags": [
-          "SlugTranslation"
+          "Slug translations"
         ],
         "responses": {
           "200": {
@@ -2038,7 +2103,7 @@
             "links": {}
           }
         },
-        "summary": "Get one translated slug segment per target language.",
+        "summary": "Get one translated slug segment per target language",
         "description": "**Access:**\n- **project key** with the `slug:read` scope\n\nReturns a map of target language code to translated slug segment, for the project resolved from the API key. A segment left untranslated is returned with its source value.",
         "parameters": [
           {
@@ -2059,14 +2124,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Slug per language"
+          }
+        }
       }
     },
     "/slug-translations/per-slug": {
       "get": {
         "operationId": "get_slug_translations_per_slug",
         "tags": [
-          "SlugTranslation"
+          "Slug translations"
         ],
         "responses": {
           "200": {
@@ -2151,7 +2221,7 @@
             "links": {}
           }
         },
-        "summary": "Get one translated slug segment per source segment, for a target language.",
+        "summary": "Get one translated slug segment per source segment, for a target language",
         "description": "**Access:**\n- **project key** with the `slug:read` scope\n\n`slugs` maps every translated source segment to its translation. `redirects` maps every outdated translated segment to the segment currently in use, so the integration can emit the redirection. Without `page` nor `per_page`, both maps are returned whole; with either, the response holds one page of the slug targets, ordered by source segment, and `next_page`. A key repeated on several pages takes the value of the latest page.",
         "parameters": [
           {
@@ -2201,14 +2271,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Slug per source"
+          }
+        }
       }
     },
     "/translate": {
       "post": {
         "operationId": "api_translate_post",
         "tags": [
-          "TranslationSource"
+          "Translation"
         ],
         "responses": {
           "200": {
@@ -2297,7 +2372,7 @@
             "links": {}
           },
           "400": {
-            "description": "Invalid input, or `l_from` \u2192 `l_to` is not a language pair of the project",
+            "description": "Invalid input, or `l_from` → `l_to` is not a language pair of the project",
             "content": {
               "application/ld+json": {
                 "schema": {
@@ -2380,7 +2455,7 @@
             "links": {}
           }
         },
-        "summary": "Translate content.",
+        "summary": "Translate content",
         "description": "**Access:**\n- **project key** with the `translate` scope\n\nTranslates up to 1000 words of the page at `request_url` from `l_from` to `l_to`, which must be a language pair of the project. `to_words` follows the order of `words`. A word with no translation yet comes back `null` and is translated in the background: send it again later, or pass `live=true` to wait for its translation. Once the workspace word limit is reached, new words keep coming back `null`.",
         "parameters": [
           {
@@ -2421,14 +2496,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Translate content"
+          }
+        }
       }
     },
     "/projects/{projectUuid}/translation-targets": {
       "get": {
         "operationId": "api_projects_projectUuidtranslation-targets_get_collection",
         "tags": [
-          "TranslationTarget"
+          "Translations"
         ],
         "responses": {
           "200": {
@@ -2491,7 +2571,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the translations of a Project.",
+        "summary": "Retrieve the translations of a Project",
         "description": "**Access:**\n- **user**\n\nReturns the translations of the Project with their source content, language pair and quality, oldest first. Filter by content, type, quality, page, creation or last seen date, and by language with `languagePair`, the uuid of a language pair of the Project. Sort by creation, last seen or last edit date with `order`.",
         "parameters": [
           {
@@ -3021,14 +3101,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List translations"
+          }
+        }
       }
     },
     "/translation-targets/{uuid}": {
       "patch": {
         "operationId": "api_translation-targets_uuid_patch",
         "tags": [
-          "TranslationTarget"
+          "Translations"
         ],
         "responses": {
           "200": {
@@ -3132,7 +3217,7 @@
             "links": {}
           }
         },
-        "summary": "Update a translation.",
+        "summary": "Update a translation",
         "description": "**Access:**\n- **user**\n\nReplaces the content of a translation. A translation made by the AI becomes reviewed once its content is edited.",
         "parameters": [
           {
@@ -3163,14 +3248,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Update translation"
+          }
+        }
       }
     },
     "/projects/webhooks": {
       "get": {
         "operationId": "api_projectswebhooks_get_collection",
         "tags": [
-          "WebhookSubscription"
+          "Webhooks"
         ],
         "responses": {
           "400": {
@@ -3253,19 +3343,24 @@
             "links": {}
           }
         },
-        "summary": "List webhook subscriptions using a project key.",
+        "summary": "List webhook subscriptions using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nReturns the webhook endpoints registered on the project.",
         "parameters": [],
         "security": [
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "List webhooks"
+          }
+        }
       },
       "post": {
         "operationId": "api_projectswebhooks_post",
         "tags": [
-          "WebhookSubscription"
+          "Webhooks"
         ],
         "responses": {
           "400": {
@@ -3348,7 +3443,7 @@
             "links": {}
           }
         },
-        "summary": "Create a webhook subscription using a project key.",
+        "summary": "Create a webhook subscription using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nCreates a webhook endpoint scoped to the project resolved from the API key. Send the same `Idempotency-Key` header on retries to make the request idempotent.",
         "parameters": [
           {
@@ -3386,14 +3481,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Create webhook"
+          }
+        }
       }
     },
     "/projects/webhooks/{id}": {
       "get": {
         "operationId": "api_projectswebhooks_id_get",
         "tags": [
-          "WebhookSubscription"
+          "Webhooks"
         ],
         "responses": {
           "400": {
@@ -3473,7 +3573,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve a single webhook subscription using a project key.",
+        "summary": "Retrieve a single webhook subscription using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nReturns the webhook endpoint `id` registered on the project.",
         "parameters": [
           {
@@ -3493,12 +3593,17 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get webhook"
+          }
+        }
       },
       "delete": {
         "operationId": "api_projectswebhooks_id_delete",
         "tags": [
-          "WebhookSubscription"
+          "Webhooks"
         ],
         "responses": {
           "400": {
@@ -3566,7 +3671,7 @@
             "links": {}
           }
         },
-        "summary": "Delete a webhook subscription using a project key.",
+        "summary": "Delete a webhook subscription using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nDeletes the webhook endpoint `id`, which stops receiving events.",
         "parameters": [
           {
@@ -3587,12 +3692,17 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Delete webhook"
+          }
+        }
       },
       "patch": {
         "operationId": "api_projectswebhooks_id_patch",
         "tags": [
-          "WebhookSubscription"
+          "Webhooks"
         ],
         "responses": {
           "400": {
@@ -3695,7 +3805,7 @@
             "links": {}
           }
         },
-        "summary": "Update a webhook subscription using a project key.",
+        "summary": "Update a webhook subscription using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nSend only the fields you want to change. Omitted fields are left unchanged.",
         "parameters": [
           {
@@ -3726,14 +3836,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Update webhook"
+          }
+        }
       }
     },
     "/projects/webhooks/{id}/secret": {
       "get": {
         "operationId": "api_projectswebhooks_idsecret_get",
         "tags": [
-          "WebhookSubscriptionSecret"
+          "Webhook secrets"
         ],
         "responses": {
           "200": {
@@ -3833,7 +3948,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the signing secret of a webhook subscription using a project key.",
+        "summary": "Retrieve the signing secret of a webhook subscription using a project key",
         "description": "**Access:**\n- **project key** with the `webhook:manage` scope (secret key only)\n\nReturns the HMAC signing secret of the webhook endpoint `id`. Use it on the receiver side to verify webhook authenticity.",
         "parameters": [
           {
@@ -3853,14 +3968,19 @@
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get signing secret"
+          }
+        }
       }
     },
     "/workspaces/current": {
       "get": {
         "operationId": "api_workspacescurrent_get",
         "tags": [
-          "Workspace"
+          "Workspaces"
         ],
         "responses": {
           "200": {
@@ -3921,21 +4041,26 @@
             "links": {}
           }
         },
-        "summary": "Retrieve the Workspace information associated with the authenticated Project Key.",
+        "summary": "Retrieve the Workspace information associated with the authenticated Project Key",
         "description": "**Access:**\n- **project key** with the `workspace:read` scope (secret key only)\n\nReturns the Workspace owning the project of the API key, with the plan and limits of its subscription and the words it has used.",
         "parameters": [],
         "security": [
           {
             "projectKey": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get current workspace"
+          }
+        }
       }
     },
     "/workspaces/{uuid}": {
       "get": {
         "operationId": "api_workspaces_uuid_get",
         "tags": [
-          "Workspace"
+          "Workspaces"
         ],
         "responses": {
           "200": {
@@ -3996,7 +4121,7 @@
             "links": {}
           }
         },
-        "summary": "Retrieve a Workspace.",
+        "summary": "Retrieve a Workspace",
         "description": "**Access:**\n- **user**\n\nReturns the name, slug and creation date of a Workspace the caller is a member of, and the media translation credits it has left.",
         "parameters": [
           {
@@ -4016,14 +4141,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get workspace"
+          }
+        }
       }
     },
     "/workspaces/{uuid}/reach": {
       "get": {
         "operationId": "api_workspaces_uuidreach_get",
         "tags": [
-          "Workspace"
+          "Workspaces"
         ],
         "responses": {
           "200": {
@@ -4082,7 +4212,7 @@
             }
           }
         },
-        "summary": "Retrieve the Workspace reach.",
+        "summary": "Retrieve the Workspace reach",
         "description": "**Access:**\n- **user**\n\nReturns how far the Workspace translations reach: the distinct target languages across its Projects, and the website pages recorded by its Projects.",
         "parameters": [
           {
@@ -4102,14 +4232,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get reach"
+          }
+        }
       }
     },
     "/workspaces/{uuid}/usage": {
       "get": {
         "operationId": "api_workspaces_uuidusage_get",
         "tags": [
-          "Workspace"
+          "Workspaces"
         ],
         "responses": {
           "200": {
@@ -4168,7 +4303,7 @@
             }
           }
         },
-        "summary": "Retrieve the Workspace usage.",
+        "summary": "Retrieve the Workspace usage",
         "description": "**Access:**\n- **user**\n\nReturns what the Workspace consumes of its plan: members, Projects, the most language pairs on a single Project, words used across every language pair, and media translation credits left. `projects` breaks the language pairs and words down per Project, keyed by Project UUID.",
         "parameters": [
           {
@@ -4188,14 +4323,19 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get usage"
+          }
+        }
       }
     },
     "/workspaces/{uuid}/wordcount": {
       "get": {
         "operationId": "api_workspaces_uuidwordcount_get",
         "tags": [
-          "Workspace"
+          "Workspaces"
         ],
         "responses": {
           "200": {
@@ -4254,7 +4394,7 @@
             }
           }
         },
-        "summary": "Retrieve the Workspace word count.",
+        "summary": "Retrieve the Workspace word count",
         "description": "**Access:**\n- **user**\n\nReturns the words used by the Workspace, summed over every language pair of its Projects. Cheaper than the usage endpoint when only the word count is needed.",
         "parameters": [
           {
@@ -4274,7 +4414,12 @@
           {
             "oauthToken": []
           }
-        ]
+        ],
+        "x-mint": {
+          "metadata": {
+            "sidebarTitle": "Get word count"
+          }
+        }
       }
     }
   },
@@ -5978,7 +6123,7 @@
               "properties": {
                 "t": {
                   "type": "integer",
-                  "description": "Type of the word (1 = text, 2 = value, 3 = placeholder, \u2026)."
+                  "description": "Type of the word (1 = text, 2 = value, 3 = placeholder, …)."
                 },
                 "w": {
                   "type": "string",
@@ -6962,7 +7107,7 @@
       },
       "projectKey": {
         "type": "apiKey",
-        "description": "Project API key, sent as `Authorization: Key <project key>`. A secret key (`sk_\u2026`) has every scope. A public key (`pk_\u2026`), safe to embed in a website, only has `last-seen:update`, `project-setting:read`, `slug:read`, `translate`.",
+        "description": "Project API key, sent as `Authorization: Key <project key>`. A secret key (`sk_…`) has every scope. A public key (`pk_…`), safe to embed in a website, only has `last-seen:update`, `project-setting:read`, `slug:read`, `translate`.",
         "name": "Authorization",
         "in": "header"
       }
@@ -6974,35 +7119,35 @@
       "description": "Get access tokens: with the `authorization_code` grant once a user has authorized your application, or with the `refresh_token` grant to renew a token. The operations secured by OAuth act on behalf of that user: a `client_credentials` token carries no user and cannot call them. For server-to-server access to a project, use a project key."
     },
     {
-      "name": "Workspace",
+      "name": "Workspaces",
       "description": "A Workspace groups Projects and members under one subscription, which sets their limits."
     },
     {
-      "name": "Project",
+      "name": "Projects",
       "description": "A Project is a website translated by Weglot, from one original language to its target languages."
     },
     {
-      "name": "ProjectSetting",
+      "name": "Project settings",
       "description": "The settings of a Project: language switchers, automatic redirection, media and slug translation, and inactive translations cleanup."
     },
     {
-      "name": "TranslationSource",
+      "name": "Translation",
       "description": "Content sent by an integration to get its translation in a target language."
     },
     {
-      "name": "SlugTranslation",
+      "name": "Slug translations",
       "description": "Translated URL slugs of a Project."
     },
     {
-      "name": "WebhookSubscription",
+      "name": "Webhooks",
       "description": "A subscription to the webhook events of a Project."
     },
     {
-      "name": "WebhookSubscriptionSecret",
+      "name": "Webhook secrets",
       "description": "The secret that signs the webhook events sent to a subscription."
     },
     {
-      "name": "Deployment",
+      "name": "Deployments",
       "description": "A region hosting Weglot projects, with the base URL of the API serving them."
     },
     {
@@ -7010,27 +7155,27 @@
       "description": "A User is a person with a Weglot account, member of the Workspaces they work in."
     },
     {
-      "name": "Language",
+      "name": "Languages",
       "description": "A language Weglot translates from and into, identified by its code."
     },
     {
-      "name": "LanguageModel",
+      "name": "Language models",
       "description": "The language model of a Project: what the AI knows about the website to translate it, its tones and its guidelines."
     },
     {
-      "name": "LanguageModelTone",
+      "name": "Language model tones",
       "description": "A tone a language model can use, selected or not."
     },
     {
-      "name": "LanguagePair",
+      "name": "Language pairs",
       "description": "A language a Project is translated into, from its source language."
     },
     {
-      "name": "Page",
+      "name": "Pages",
       "description": "A page of the website of a Project, found when its content was translated."
     },
     {
-      "name": "TranslationTarget",
+      "name": "Translations",
       "description": "The translation of a content in a target language, with its quality."
     }
   ]
