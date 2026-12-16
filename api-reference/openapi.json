@@ -3,7 +3,7 @@
   "info": {
     "title": "Weglot API",
     "description": "Public API of the Weglot platform.",
-    "version": "0.33.0"
+    "version": "0.35.0"
   },
   "x-enable-proxy": true,
   "servers": [
